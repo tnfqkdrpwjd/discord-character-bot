@@ -10,6 +10,12 @@ import {
 } from '../commands/palette.js';
 import { handleSayCommand, handleSayAutocomplete } from '../commands/say.js';
 import { handleStatCommand, handleStatAutocomplete } from '../commands/stat.js';
+import {
+  handlePaletteAddCommand,
+  handlePaletteAddAutocomplete,
+  handlePaletteRemoveCommand,
+  handlePaletteRemoveAutocomplete,
+} from '../commands/paletteEdit.js';
 import { handleCharacterModal } from '../interactions/modals.js';
 import { handlePermissionSelect } from '../interactions/selects.js';
 import { handleCharacterEditButton } from '../interactions/buttons.js';
@@ -29,6 +35,10 @@ export function registerInteractionEvent(client: Client) {
           await handleStatAutocomplete(interaction);
         } else if (interaction.commandName === '다이스') {
           await handleDiceAutocomplete(interaction);
+        } else if (interaction.commandName === '팔레트추가') {
+          await handlePaletteAddAutocomplete(interaction);
+        } else if (interaction.commandName === '팔레트삭제') {
+          await handlePaletteRemoveAutocomplete(interaction);
         }
         return;
       }
@@ -44,6 +54,10 @@ export function registerInteractionEvent(client: Client) {
           await handleStatCommand(interaction);
         } else if (interaction.commandName === '다이스') {
           await handleDiceCommand(interaction);
+        } else if (interaction.commandName === '팔레트추가') {
+          await handlePaletteAddCommand(interaction);
+        } else if (interaction.commandName === '팔레트삭제') {
+          await handlePaletteRemoveCommand(interaction);
         }
         return;
       }
@@ -72,6 +86,18 @@ export function registerInteractionEvent(client: Client) {
       ) {
         await handlePermissionSelect(interaction);
         return;
+      }
+
+      if (interaction.isAutocomplete()) {
+        if (interaction.commandName === '다이스') {
+          return handleDiceAutocomplete(interaction);
+        }
+      }
+
+      if (interaction.isChatInputCommand()) {
+        if (interaction.commandName === '다이스') {
+          return handleDiceCommand(interaction);
+        }
       }
     } catch (err) {
       console.error(err);

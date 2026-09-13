@@ -5,6 +5,10 @@ import { paletteCommand } from './commands/palette.js';
 import { sayCommand } from './commands/say.js';
 import { statCommand } from './commands/stat.js';
 import { diceCommand } from './commands/dice.js';
+import {
+  paletteAddCommand,
+  paletteRemoveCommand,
+} from './commands/paletteEdit.js';
 
 const commands = [
   characterCommand.toJSON(),
@@ -12,6 +16,8 @@ const commands = [
   sayCommand.toJSON(),
   statCommand.toJSON(),
   diceCommand.toJSON(),
+  paletteAddCommand.toJSON(),
+  paletteRemoveCommand.toJSON(),
 ];
 const rest = new REST().setToken(config.token);
 

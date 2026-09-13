@@ -64,7 +64,7 @@ export async function processDiceCommand(
   line: string,
   guildConfig: GuildConfig,
 ): Promise<string> {
-  const { command, text } = splitDiceCommand(line);
+  const { command } = splitDiceCommand(line);
 
   if (!command) {
     return line;
@@ -90,9 +90,6 @@ export async function processDiceCommand(
     return line;
   }
 
-  if (!text) {
-    return result.text;
-  }
-
-  return `${result.text} ${text}`;
+  // 원문 전체 뒤에 결과를 대괄호로 붙임: "2d6  주사위굴림 [(2D6) ＞ 12[6,6] ＞ 12]"
+  return `${line} [${result.text}]`;
 }
